@@ -190,3 +190,89 @@ for (i = 0; j < 3; i = i + 1) { print(i); }
 | 3 | Sintático (laço) | não | produção `laco_for` (falta 2º `;`/atualização) |
 | 4 | Semântico | não | S4 (condição não booleana) |
 | 5 | Semântico (laço) | não | S1 (variável não definida) |
+
+# Seção "Lexer" (item b) — para ser anexada ao `docs/gramatica.md`
+
+## Lexer
+
+Implementação: `src/lexer.py` — um **AFD explícito dirigido por tabela** com a regra da **maior correspondência** (maximal munch).
+
+### Tabela de tokens (tipo, padrão, exemplo)
+
+
+| Tipo | Padrão (expressão regular) | Exemplo |
+|---|---|---|
+| `if` `else` `while` `for` `print` `true` `false` (palavras reservadas) | literais `if`, `else`, `while`, `for`, `print`, `true`, `false` | `while`, `for` |
+| `ID` | `[A-Za-z_][A-Za-z_0-9]*` menos as palavras reservadas | `soma`, `_i2`, `whiles` |
+| `INT` | `[0-9]+` (não pode ser seguido de letra, `_` ou dígito) | `0`, `42`, `007` |
+| `+` `-` `*` `/` | `\+`, `-`, `\*`, `/` | `+` |
+| `<` `>` `<=` `>=` | `<`, `>`, `<=`, `>=` | `<=` |
+| `=` `==` `!=` | `=`, `==`, `!=` | `==` |
+| `;` `(` `)` `{` `}` | `;`, `\(`, `\)`, `\{`, `\}` | `;` |
+| (ignorado) espaço | `[ \t\r\n]+` | ` ` |
+| (ignorado) comentário de linha | `//[^\n]*` | `// nota` |
+| (ignorado) comentário de bloco | `/\*([^*]\|\*+[^*/])*\*+/` | `/* nota */` |
+
+Regras de desambiguação: (1) **maior correspondência** — `<=` vence `<`, `==` vence `=`, `whiles` vence `while`; (2) **prioridade** — a palavra reservada vence `ID` quando o lexema inteiro é igual a ela (`while`, `for`, …).
+
+Erros léxicos reconhecidos:
+
+| Situação | Exemplo | Mensagem |
+|---|---|---|
+| caractere fora de Σ | `@` | `caractere inválido '@'` |
+| número seguido de letra | `1x` | `número malformado '1x'` |
+| `!` sem `=` | `!x` | `'!' isolado (esperado '!=')` |
+| `/*` sem `*/` | `/* abc` | `comentário de bloco não fechado` |
+
+### Classes de caracteres
+
+O alfabeto é particionado em classes que se comportam igualmente em todos os estados: `letra` = `[A-Za-z_]`, `dígito` = `[0-9]`, `esp/tab` = espaço, `\t`, `\r`, `\n` (quebra de linha, separada porque encerra o comentário de linha), cada símbolo `+ - * / < > = ! ; ( ) { }` (classe unitária) e `outro` (qualquer caractere fora de Σ).
+
+### Estados
+
+| Estado | Significado | Aceita? |
+|---|---|---|
+| `S0` | inicial | não |
+| `ID`, `INT` | identificador/palavra reservada; inteiro | sim (`ID`, `INT`) |
+| `E_NUM` | dígitos seguidos de letra (`1x…`) | **não** (erro: número malformado) |
+| `WS` | sequência de brancos | sim (descartado) |
+| `PLUS` `MINUS` `STAR` `SLASH` | `+ - * /` | sim (`SLASH` também é prefixo de comentário) |
+| `LT` `GT` `ASSIGN` | `<` `>` `=` (prefixos de `<=`, `>=`, `==`) | sim |
+| `LE` `GE` `EQ` `NEQ` | `<=` `>=` `==` `!=` | sim |
+| `BANG` | `!` sozinho | **não** (erro) |
+| `SEMI` `LPAR` `RPAR` `LBRACE` `RBRACE` | `; ( ) { }` | sim |
+| `LINE_COMMENT` | `//` e o que vier até `\n` | sim (descartado) |
+| `BLOCK` | dentro de `/* … ` | **não** (se o texto acabar aqui: não fechado) |
+| `BLOCK_STAR` | dentro de `/* …` logo após um `*` | **não** |
+| `BLOCK_END` | `*/` consumido | sim (descartado) |
+
+### Tabela de transições δ(estado, classe)
+
+`—` = sem transição (o autômato para; se o estado atual é de aceitação, emite-se o token; senão há erro léxico). Estados terminais sem saída (`PLUS`, `LE`, `SEMI`, `BLOCK_END`, …) são omitidos das linhas por não terem nenhuma transição; as de `BLOCK`/`BLOCK_STAR`/`LINE_COMMENT` completam a tabela abaixo.
+
+| estado | `letra` | `dígito` | `esp/tab` | `\n` | `+` | `-` | `*` | `/` | `<` | `>` | `=` | `!` | `;` | `(` | `)` | `{` | `}` | `outro` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `S0` | ID | INT | WS | WS | PLUS | MINUS | STAR | SLASH | LT | GT | ASSIGN | BANG | SEMI | LPAR | RPAR | LBRACE | RBRACE | — |
+| `ID` | ID | ID | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| `INT` | E_NUM | INT | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| `E_NUM` | E_NUM | E_NUM | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| `WS` | — | — | WS | WS | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| `LT` | — | — | — | — | — | — | — | — | — | — | LE | — | — | — | — | — | — | — |
+| `GT` | — | — | — | — | — | — | — | — | — | — | GE | — | — | — | — | — | — | — |
+| `ASSIGN` | — | — | — | — | — | — | — | — | — | — | EQ | — | — | — | — | — | — | — |
+| `BANG` | — | — | — | — | — | — | — | — | — | — | NEQ | — | — | — | — | — | — | — |
+| `SLASH` | — | — | — | — | — | — | BLOCK | LINE_COMMENT | — | — | — | — | — | — | — | — | — | — |
+| `LINE_COMMENT` | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | — | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT | LINE_COMMENT |
+| `BLOCK` | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK_STAR | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK |
+| `BLOCK_STAR` | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK_STAR | BLOCK_END | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK | BLOCK |
+
+Linhas omitidas (todas as colunas `—`): `PLUS`, `MINUS`, `STAR`, `LE`, `GE`, `EQ`, `NEQ`, `SEMI`, `LPAR`, `RPAR`, `LBRACE`, `RBRACE`, `BLOCK_END`. Casos particulares lidos na tabela:
+
+* `S0 --letra--> ID`, `ID --letra|dígito--> ID`: ER `L(L|D)*`.
+* `INT --letra--> E_NUM`: é o que detecta `1x`.
+* `SLASH --/--> LINE_COMMENT` e `SLASH --*--> BLOCK`: a divisão e os dois comentários compartilham o prefixo `/`.
+* `BLOCK_STAR --*--> BLOCK_STAR` e `BLOCK_STAR --/--> BLOCK_END`: tratam `**/` e `***/` corretamente; `/*/` **não** fecha o comentário (de `BLOCK`, o `/` leva a `BLOCK`).
+
+### Como a tabela foi derivada
+
+Cada ER do quadro de tokens foi convertida em autômato (Thompson → subconjuntos → minimização) e os autômatos foram unidos a partir de um único estado inicial; estados equivalentes e prefixos comuns (`/`, `<`, `=`, `!`) foram fundidos. A construção e a prova estão em `docs/relatorio.pdf`, seção "Análise léxica".
