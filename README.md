@@ -35,7 +35,3 @@ assert maquina.interpretar(parse("for(i=0;i<3;i=i+1){print(i);}")) == ["0", "1",
 - Samy Rocha Guiherme Dos Santos
 - Ramiro Goes Lisboa
 - Kauã Rodrigo
-
-Vídeo do trio: PENDENTE DE PREENCHIMENTO PELO GRUPO. O enunciado solicita docs/apresentacao.mp4 ou link público neste README.
-
-A revisão F/G teve assistência de OpenAI Codex (GPT-6). O registro anterior do item D mantém o campo de ferramenta em aberto. Ver [declaração de IA](declaracao_IA.md). Revisão, aceite acadêmico e divisão de responsabilidades da equipe ainda devem ser registrados.
