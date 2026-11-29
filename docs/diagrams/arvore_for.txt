@@ -1,0 +1,66 @@
+// for (i = 0; i < 3; i = i + 1) { print(i); }
+comando
+└── laco_for
+    ├── "for"
+    ├── "("
+    ├── atribuicao   ⟵ inicialização
+    │   ├── ID 'i'
+    │   ├── "="
+    │   └── expressao
+    │       └── igualdade
+    │           └── relacional
+    │               └── soma
+    │                   └── termo
+    │                       └── unario
+    │                           └── primario
+    │                               └── INT '0'
+    ├── ";"
+    ├── expressao   ⟵ condição
+    │   └── igualdade
+    │       └── relacional
+    │           ├── soma
+    │           │   └── termo
+    │           │       └── unario
+    │           │           └── primario
+    │           │               └── ID 'i'
+    │           ├── "<"
+    │           └── soma
+    │               └── termo
+    │                   └── unario
+    │                       └── primario
+    │                           └── INT '3'
+    ├── ";"
+    ├── atribuicao   ⟵ atualização
+    │   ├── ID 'i'
+    │   ├── "="
+    │   └── expressao
+    │       └── igualdade
+    │           └── relacional
+    │               └── soma
+    │                   ├── termo
+    │                   │   └── unario
+    │                   │       └── primario
+    │                   │           └── ID 'i'
+    │                   ├── "+"
+    │                   └── termo
+    │                       └── unario
+    │                           └── primario
+    │                               └── INT '1'
+    ├── ")"
+    └── bloco   ⟵ corpo
+        ├── "{"
+        ├── comando
+        │   └── impressao
+        │       ├── "print"
+        │       ├── "("
+        │       ├── expressao
+        │       │   └── igualdade
+        │       │       └── relacional
+        │       │           └── soma
+        │       │               └── termo
+        │       │                   └── unario
+        │       │                       └── primario
+        │       │                           └── ID 'i'
+        │       ├── ")"
+        │       └── ";"
+        └── "}"

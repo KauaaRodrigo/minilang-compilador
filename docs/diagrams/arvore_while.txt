@@ -1,0 +1,41 @@
+// while (x > 0) { x = x - 1; }
+comando
+└── laco_while
+    ├── "while"
+    ├── "("
+    ├── expressao   ⟵ condição
+    │   └── igualdade
+    │       └── relacional
+    │           ├── soma
+    │           │   └── termo
+    │           │       └── unario
+    │           │           └── primario
+    │           │               └── ID 'x'
+    │           ├── ">"
+    │           └── soma
+    │               └── termo
+    │                   └── unario
+    │                       └── primario
+    │                           └── INT '0'
+    ├── ")"
+    └── bloco   ⟵ corpo
+        ├── "{"
+        ├── comando
+        │   ├── atribuicao
+        │   │   ├── ID 'x'
+        │   │   ├── "="
+        │   │   └── expressao
+        │   │       └── igualdade
+        │   │           └── relacional
+        │   │               └── soma
+        │   │                   ├── termo
+        │   │                   │   └── unario
+        │   │                   │       └── primario
+        │   │                   │           └── ID 'x'
+        │   │                   ├── "-"
+        │   │                   └── termo
+        │   │                       └── unario
+        │   │                           └── primario
+        │   │                               └── INT '1'
+        │   └── ";"
+        └── "}"
