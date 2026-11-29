@@ -98,7 +98,7 @@ class Interpretador:
     """Interpretador tree-walk sobre a AST da linguagem MiniLang."""
 
     def __init__(self, max_iteracoes: int = 10_000, emitir_stdout: bool = False) -> None:
-        if isinstance(max_iteracoes, bool) or max_iteracoes < 0:
+        if type(max_iteracoes) is not int or max_iteracoes < 0:
             raise ValueError("max_iteracoes deve ser um inteiro não negativo.")
         self.max_iteracoes: int = max_iteracoes
         self.emitir_stdout: bool = emitir_stdout
