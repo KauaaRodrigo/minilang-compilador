@@ -1,3 +1,4 @@
+# Esperado: LexError no modo estrito e diagnósticos acumulados no modo de recuperação.
 """Testes do lexer com entradas INVÁLIDAS.
 
 Resultado esperado: cada entrada abaixo levanta LexError com a mensagem
@@ -16,7 +17,7 @@ def erro(fonte):
 
 def test_caractere_invalido_arroba():
     e = erro("y = 3 @ x;")
-    assert "caractere inválido '@'" in e.mensagem
+    assert str(e) == "Erro léxico na linha 1, coluna 7: caractere inválido '@'"
     assert (e.linha, e.coluna) == (1, 7)
 
 
@@ -27,7 +28,8 @@ def test_outros_caracteres_fora_do_alfabeto(c):
 
 def test_numero_seguido_de_letra_1x():
     e = erro("1x")
-    assert "número malformado '1x'" in e.mensagem
+    assert str(e) == ("Erro léxico na linha 1, coluna 1: número malformado '1x' "
+                      "(identificador não pode começar com dígito)")
     assert (e.linha, e.coluna) == (1, 1)
 
 
@@ -37,7 +39,7 @@ def test_numero_malformado_maior():
 
 def test_comentario_de_bloco_nao_fechado():
     e = erro("x = 1;\n/* comentário sem fim\n y = 2;")
-    assert "comentário de bloco não fechado" in e.mensagem
+    assert str(e) == "Erro léxico na linha 2, coluna 1: comentário de bloco não fechado (esperado '*/')"
     assert (e.linha, e.coluna) == (2, 1)       # posição do '/*'
 
 

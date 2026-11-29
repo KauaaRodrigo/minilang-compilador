@@ -1,3 +1,4 @@
+# Esperado: ErroSemantico nas violações de tipos, nomes, divisão e laços.
 from __future__ import annotations
 
 import sys
@@ -21,6 +22,7 @@ from src.ast_nodes import (
     Variavel,
     While,
 )
+from tests.invalidos.test_laco_infinito import InterpretadorVigiado
 from src.interpreter import ErroSemantico, Interpretador
 
 
@@ -174,7 +176,7 @@ class TestInterpretadorInvalido(unittest.TestCase):
         self.assertEqual(ctx_for.exception.linha, 6)
 
     def test_laco_infinito_excede_max_iteracoes(self) -> None:
-        interp_curto = Interpretador(max_iteracoes=20)
+        interp_curto = InterpretadorVigiado(max_iteracoes=20)
         prog_while = Programa((
             While(LiteralBool(True), Bloco((Atribuicao("x", LiteralInt(1)),)), linha=9),
         ))
@@ -197,7 +199,7 @@ class TestInterpretadorInvalido(unittest.TestCase):
         self.assertEqual(ctx_f.exception.linha, 12)
         self.assertIn("20", ctx_f.exception.mensagem)
 
-        interp_zero = Interpretador(max_iteracoes=0)
+        interp_zero = InterpretadorVigiado(max_iteracoes=0)
         with self.assertRaises(ErroSemantico):
             interp_zero.interpretar(
                 Programa((While(LiteralBool(True), Bloco((Print(LiteralInt(0)),), linha=15), linha=15),))
@@ -210,6 +212,27 @@ class TestInterpretadorInvalido(unittest.TestCase):
             Interpretador(max_iteracoes=True)
         with self.assertRaises(ErroSemantico):
             self.interp.interpretar(Bloco((Print(LiteralInt(0)),)))  # type: ignore[arg-type]
+
+
+
+
+class TestDiagnosticosDesdeFonte(unittest.TestCase):
+    def test_catalogo_semantico(self):
+        from src.parser import parse
+
+        casos = [
+            ("print(x);", "Variável 'x' não definida."),
+            ("print(10 / 0);", "Divisão por zero."),
+            ("while (10) { print(1); }",
+             "Tipo incompatível em condição do laço 'while': esperado 'bool', obtido 'int'."),
+            ("for (i=i+1; i<2; i=i+1) {}", "Variável 'i' não definida."),
+            ("print(true + 1);", "Tipo incompatível em operando esquerdo de '+': esperado 'int', obtido 'bool'."),
+        ]
+        for fonte, mensagem in casos:
+            with self.subTest(fonte=fonte):
+                with self.assertRaises(ErroSemantico) as erro:
+                    Interpretador().interpretar(parse(fonte))
+                self.assertEqual(str(erro.exception), "Erro semântico (linha 1): " + mensagem)
 
 
 if __name__ == "__main__":
