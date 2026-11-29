@@ -2,7 +2,7 @@
 
 O histórico disponível comprova marcos, mas não informa em que semana letiva ocorreram as atividades. Vincular cada evidência à semana correta é responsabilidade do trio. Um commit não comprova reunião, duração ou divisão de tarefas.
 
-**Integrantes:** Samy Rocha Guiherme Dos Santos, Ramiro Goes Lisboa e Kauã Rodrigo.
+**Integrantes:** Samy Rocha, Ramiro Goes, e Kauã Rodrigo.
 
 ## Evidências para conciliação
 
