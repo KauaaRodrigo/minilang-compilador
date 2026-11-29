@@ -1,0 +1,14 @@
+digraph AST {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+    edge [fontname="Helvetica", fontsize=9];
+    n0 [label="Op: *", fillcolor="#DCFCE7"];
+    n1 [label="Op: +", fillcolor="#DCFCE7"];
+    n2 [label="Int: 1", fillcolor="#EDE9FE"];
+    n1 -> n2 [label="esq"];
+    n3 [label="Int: 2", fillcolor="#EDE9FE"];
+    n1 -> n3 [label="dir"];
+    n0 -> n1 [label="esq"];
+    n4 [label="Int: 3", fillcolor="#EDE9FE"];
+    n0 -> n4 [label="dir"];
+}
