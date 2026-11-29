@@ -15,3 +15,7 @@ individualmente na arguição oral.
 ## Complemento desta entrega
 
 OpenAI Codex (GPT-6) examinou a cópia do projeto, implementou o parser e a execução de arquivos, elaborou testes e documentação dos itens F e G. Os testes automatizados e os dois exemplos foram executados durante esta sessão. O aceite destas alterações, a revisão individual do código e a identificação da ferramenta anterior do item D estão PENDENTES DE PREENCHIMENTO PELO GRUPO. A declaração anterior sobre a AST foi preservada.
+
+## Complemento do item (c) — análise sintática
+
+Claude (Anthropic, modelo Claude Opus 5.5) foi usado em 29/11/2026 para: (i) reestruturar `src/parser.py` com um método por não terminal da EBNF e a geração opcional da árvore sintática concreta; (ii) converter estouro de recursão em `ErroSintatico`; (iii) trocar o diagnóstico "esperado 'ID'" por "esperado atribuição" nas cláusulas do `for`; (iv) ampliar `tests/validos/test_parser_valido.py` e `tests/invalidos/test_parser_invalido.py`; (v) gerar os diagramas `docs/diagrams/arvore_*` com `scripts/gerar_arvores_sintaticas.py`; e (vi) redigir a seção "Análise sintática" (`docs/analise_sintatica.md`, anexada ao final de `docs/relatorio.pdf`). A revisão humana, a conferência das provas formais e o aceite destas alterações estão PENDENTES DE PREENCHIMENTO PELO GRUPO.

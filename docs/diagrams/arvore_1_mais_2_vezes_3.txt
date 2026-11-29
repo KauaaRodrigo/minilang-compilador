@@ -1,0 +1,18 @@
+// 1 + 2 * 3
+expressao
+└── igualdade
+    └── relacional
+        └── soma
+            ├── termo
+            │   └── unario
+            │       └── primario
+            │           └── INT '1'
+            ├── "+"
+            └── termo
+                ├── unario
+                │   └── primario
+                │       └── INT '2'
+                ├── "*"
+                └── unario
+                    └── primario
+                        └── INT '3'

@@ -24,6 +24,7 @@ assert maquina.interpretar(parse("for(i=0;i<3;i=i+1){print(i);}")) == ["0", "1",
 ```
 
 - [Gramática e tokens](docs/gramatica.md)
+- [Análise sintática — item (c)](docs/analise_sintatica.md) (árvores geradas por `python scripts/gerar_arvores_sintaticas.py`)
 - [Relatório integrado, catálogo e análise crítica](docs/relatorio.pdf)
 - [Diário de quatro semanas](docs/diario_de_bordo.md)
 - [Diagnóstico, alterações e reprodução dos testes](docs/validacao.md)
