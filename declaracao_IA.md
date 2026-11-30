@@ -6,7 +6,8 @@ de ferramentas de Inteligência Artificial Generativa (IAG) como apoio ao desenv
 
 | Ferramenta e Versão/Modelo | Etapa do Projeto | Finalidade Específica | Revisão e Validação Humana |
 | :--- | :--- | :--- | :--- |
-| [Preencher: ex. Gemini / ChatGPT / Claude] | Item (d) — AST | Estruturação inicial de `ast_nodes.py`, suíte `test_ast.py` e geração DOT | Verificado bloqueio de `bool` em `LiteralInt`, correção de escape \n no DOT, manutenção de `For` sem desugaring e validação com 14 testes unitários |
+| Claude (Anthropic, Claude Opus 5.5) | Item (d) — AST | Estruturação inicial de `ast_nodes.py`, suíte `test_ast.py` e geração DOT | Verificado bloqueio de `bool` em `LiteralInt`, correção de escape \n no DOT, manutenção de `For` sem desugaring e validação com 14 testes unitários |
+| Claude (Anthropic, Claude Opus 5.5) | Item (e) — Interpretador | Apoio na implementação de `interpreter.py` (tabela de símbolos e execução dos comandos) | PENDENTE DE PREENCHIMENTO PELO GRUPO: quem revisou e o que conferiu |
 
 Os integrantes assumem integral responsabilidade técnica e intelectual por todo o código,
 documentação e justificativas formais entregues neste repositório, estando aptos a defendê-los
@@ -14,7 +15,7 @@ individualmente na arguição oral.
 
 ## Complemento desta entrega
 
-OpenAI Codex (GPT-6) examinou a cópia do projeto, implementou o parser e a execução de arquivos, elaborou testes e documentação dos itens F e G. Os testes automatizados e os dois exemplos foram executados na sessão de 29/11/2026. O aceite destas alterações, a revisão individual do código e a identificação da ferramenta anterior do item D estão PENDENTES DE PREENCHIMENTO PELO GRUPO. A declaração anterior sobre a AST foi preservada.
+OpenAI Codex (GPT-6) examinou a cópia do projeto, implementou o parser e a execução de arquivos, elaborou testes e documentação dos itens F e G. Os testes automatizados e os dois exemplos foram executados na sessão de 29/11/2026. O aceite destas alterações e a revisão individual do código estão PENDENTES DE PREENCHIMENTO PELO GRUPO. A ferramenta do item D foi identificada na tabela acima. A declaração anterior sobre a AST foi preservada.
 
 ## Complemento do item (c) — análise sintática
 

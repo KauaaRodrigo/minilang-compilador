@@ -66,8 +66,8 @@ Uma auditoria do repositório na revisão 630c5fc (feita com Claude, Anthropic, 
 |---|---|---|
 | E01 | Relatório sem as seções dos itens (d) e (e) | Redigidas `docs/relatorio/03_ast.md` (definição dos nós, diagrama da AST com laço, árvore concreta × abstrata, Proposição 5) e `docs/relatorio/04_interpretador.md` (tabela de símbolos, semântica operacional de cada comando, Teorema 6). **Revisão humana pendente.** |
 | E02 | Vídeo ausente | **Não corrigível aqui.** O README tem agora um campo "Vídeo: PENDENTE" para o link. |
-| E03 | Diário em branco | **Não corrigível aqui** (exige fatos do grupo). Corrigido apenas o nome do link no README ("Diário de bordo semanal"). |
-| E04 | Ferramenta do item (d) não informada | **Não corrigível aqui.** Pendência repetida no README. |
+| E03 | Diário em branco | Preenchido pelo grupo (revisão de Samy, branch `SamyGuilherme-patch-4`), convertido para tabelas Markdown e combinado com a Semana 4 detalhada. Falta registrar as revisões humanas. |
+| E04 | Ferramenta do item (d) não informada | Preenchida pelo grupo: Claude (Anthropic, Claude Opus 5.5), também usado no item (e), agora declarado. |
 | E05 | Análise crítica em voz de IA e sem revisão humana | Removida a dêixis "nesta sessão" (agora "na sessão de 29/11/2026"). Os casos concretos, o revisor e o motivo de cada reescrita **só o grupo pode fornecer**. |
 | E06 | Histórico Git concentrado em ~47 h | **Não corrigível** (e não deve ser reescrito). |
 | E07 | Mensagem do commit 1e177f4 indica uso de IA não declarado | Acrescentada em `declaracao_IA.md` uma seção "Itens (a) e (b) — A CONFIRMAR PELO GRUPO". Histórico não reescrito. |
