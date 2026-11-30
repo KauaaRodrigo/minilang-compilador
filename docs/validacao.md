@@ -94,3 +94,16 @@ Correções adicionais encontradas durante a revisão: (1) a limitação de anin
 
 Execuções após as correções (ambientes virtuais limpos, pytest 9.2.0): Python 3.10.20, 3.11.18, 3.12.3 e 3.13.18 → **157 passed, 13 subtests passed** em todos. A ordem embaralhada (semente 29, procedimento acima) também passa. Os dois exemplos continuam produzindo a saída descrita no README.
 
+## Segunda auditoria (29/11/2026, após o merge do PR #9)
+
+Verificações: suíte completa; análise estática com pyright (modo `standard`, o mesmo de `.vscode/settings.json`) e pyflakes; 70 000 entradas aleatórias (sopa de tokens, sopa de caracteres e programas estruturados) passadas por lexer, parser, interpretador e árvore concreta, procurando qualquer exceção que não fosse `LexError`, `ErroSintatico` ou `ErroSemantico` (nenhuma encontrada); regeneração dos diagramas (saídas textuais idênticas); conferência de README, declaração, diário e validação.
+
+| Problema | Arquivo | Correção |
+|---|---|---|
+| Teste do terminal falhava no Windows com `WinError 6` (o processo filho herdava o stdin capturado pelo pytest). Pela regra 10, testes que não rodam podem zerar a nota. | `tests/invalidos/test_interpreter_invalido.py` | `stdin=subprocess.DEVNULL` na chamada a `subprocess.run`. |
+| 8 erros de tipo apontados pelo Pylance/pyright: acesso a `token.lexema` sem descartar `None`, atributo `nao_terminal` atribuído a função, chamada de método possivelmente `None`, retorno `Optional` em `arvore_sintatica`, chave `None` em `CORES_PAPEL.get`. Nenhum mudava o comportamento, mas apareciam como erro no editor. | `src/parser.py` | Verificações explícitas de `None` (`if token is not None`), `setattr`, guarda em `analisar` e `arvore_sintatica`, `papel or ""`. |
+| 2 erros de tipo: `.expressao` acessado em `Comando` sem verificar que é `Print`. | `tests/validos/test_parser_valido.py` | `assert isinstance(comando, Print)` antes do acesso. |
+| Import não usado (`Comando`). | `src/interpreter.py` | Removido. |
+| `afd_lexer.png` antigo, com os 8 estados fundidos (E19), voltou à raiz no merge da branch `Letra-C`. | raiz | Removido de novo; a figura correta está em `docs/diagrams/afd_lexer.png`. |
+
+Resultado: pyright 0 erros, pyflakes 0 avisos, 157 testes aprovados em Python 3.10 a 3.13 (Linux) e 3.14 (Windows).

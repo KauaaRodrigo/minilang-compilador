@@ -9,7 +9,7 @@ python -m src exemplos/programa_valido.ml
 python -m src exemplos/programa_invalido.ml
 ```
 
-O exemplo válido imprime 30, os números de 10 a 1 e 0, um por linha. O inválido escreve em stderr e retorna código 1. O núcleo usa a biblioteca padrão. O pytest executa tanto os testes parametrizados quanto os de unittest. Ambiente verificado: Python 3.12.14 e pytest 9.2.0. Em 29/11/2026 a suíte também foi executada em ambientes virtuais limpos com Python 3.10.20, 3.11.18, 3.12.3 e 3.13.18 (pytest 9.2.0).
+O exemplo válido imprime 30, os números de 10 a 1 e 0, um por linha. O inválido escreve em stderr e retorna código 1. O núcleo usa a biblioteca padrão. O pytest executa tanto os testes parametrizados quanto os de unittest. Ambiente verificado: Python 3.12.14 e pytest 9.2.0. Em 29/11/2026 a suíte também foi executada em ambientes virtuais limpos com Python 3.10.20, 3.11.18, 3.12.3 e 3.13.18 (pytest 9.2.0), e no Windows com Python 3.14.
 
 ## Organização
 
