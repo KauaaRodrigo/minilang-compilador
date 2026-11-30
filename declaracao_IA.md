@@ -27,4 +27,4 @@ Claude (Anthropic, modelo Claude Opus 5.5) foi usado em 29/11/2026 para auditar 
 
 ## Complemento dos itens (a) e (b) — gramática e lexer
 
-Claude (Anthropic, modelo Claude Sonnet 5.5) foi usado por Ramiro Goes Lisboa como apoio no desenvolvimento dos itens (a) e (b), em 27/11/2026. A mensagem do commit `1e177f4` ("…e clica em 'Commit changes'. Me avisa quando terminar.") é um trecho dessa conversa colado por engano; o histórico não foi reescrito para preservar o registro. Detalhes da finalidade em cada artefato e da revisão: a confirmar por Ramiro Goes Lisboa.
+Claude (Anthropic, modelo Claude Sonnet 5.5) foi usado por Ramiro Goes Lisboa como apoio no desenvolvimento dos itens (a) e (b), em 27/11/2026. A mensagem do commit `1e177f4` ("…e clica em 'Commit changes'. Me avisa quando terminar.") é um trecho dessa conversa colado por engano onde o mesmo usou o modelo para auxiliar na criação do repositório; o histórico não foi reescrito para preservar o registro. Detalhes da finalidade em cada artefato e da revisão.
