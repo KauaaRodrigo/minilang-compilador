@@ -151,7 +151,7 @@ A declaração `declaracao_IA.md` registra as seguintes utilizações de ferrame
 * Itens C, D e E — Claude (Anthropic, Claude Opus 5.5): apoio na implementação do parser, da AST e do interpretador. No item C, reestruturação do parser, diagnósticos sintáticos, testes, árvores sintáticas e `docs/analise_sintatica.md`. No item D, a declaração também registra a revisão do bloqueio de `bool` em `LiteralInt`, do escape de quebra de linha no DOT e da manutenção da estrutura de `For`.
 * Itens F e G — OpenAI Codex (GPT-6): integração do parser e da execução de arquivos, ampliação dos testes e documentação dos itens F e G.
 * Revisão da entrega, 29/11/2026 — Claude (Anthropic, Claude Opus 5.5): auditoria do repositório, correção do estouro de recursão do interpretador, redação das seções D e E e da fundamentação teórica do relatório, e reorganização do PDF.
-* Itens A e B: uso de IA a confirmar pelo grupo (ver `declaracao_IA.md`).
+* Itens A e B — Claude (Anthropic, Claude Sonnet 5.5): apoio a Ramiro no desenvolvimento da gramática e do lexer. A mensagem do commit `1e177f4` contém, por engano, um trecho dessa conversa.
 
 ## Semana 1
 
@@ -192,7 +192,7 @@ A declaração `declaracao_IA.md` registra as seguintes utilizações de ferrame
 | Problemas encontrados | Durante a preparação do ambiente, foi identificada uma inconsistência no nome da dependência registrada em requirements.txt: o arquivo foi inicialmente criado com pyteste, embora a suíte utilizasse pytest. A incompatibilidade foi corrigida posteriormente, em 29/11/2026. |
 | Soluções adotadas e justificativa | A gramática foi documentada em EBNF, com separação das produções e definição dos níveis de precedência e associatividade. O lexer foi implementado para reconhecer os tokens e registrar posições, permitindo que as etapas posteriores recebessem informações estruturadas. A inclusão de exemplos válidos e inválidos facilitou a verificação do comportamento esperado. |
 | Participação e responsabilidades dos três integrantes | Ramiro: contribuições diretamente comprovadas nos commits de gramática, exemplos, lexer, testes léxicos, diagrama e relatório. Kauã: sua responsabilidade estava concentrada nas questões C, D e E, mas não há commit identificado nesta data. Samy: sua responsabilidade estava concentrada nas questões F e G, mas não há commit identificado nesta data. A ausência de commit não permite concluir que não houve atividades fora do repositório. |
-| Utilização de IA, ferramenta e finalidade | Não há registro suficientemente detalhado para atribuir ferramenta e finalidade específicas a esta etapa. |
+| Utilização de IA, ferramenta e finalidade | Claude (Anthropic, Claude Sonnet 5.5), usado por Ramiro como apoio na gramática e no lexer. A mensagem do commit `1e177f4` contém, por engano, um trecho dessa conversa. |
 | Revisões humanas, responsáveis e evidências | Os commits de Ramiro constituem evidência das alterações publicadas. A revisão humana dos testes e a validação individual das decisões técnicas precisam ser confirmadas pelo grupo. |
 
 ## Semana 4
@@ -207,7 +207,7 @@ A declaração `declaracao_IA.md` registra as seguintes utilizações de ferrame
 | Soluções adotadas e justificativa | (1) dependência corrigida, senão a suíte não roda (regra 10); (2) exigir `int` não negativo, com testes para `1.5`, infinito, zero e limite exato; (3) mensagem alinhada à produção `laco_for`, que espera uma atribuição; (4) `RecursionError` convertido em `ErroSintatico`/`ErroSemantico`, com testes, para o usuário receber um diagnóstico da linguagem; (5) histórico mantido como está e uso de IA registrado em `declaracao_IA.md`. |
 | Participação e responsabilidades dos três integrantes | Ramiro Goes Lisboa: itens (a) e (b). Kauã Rodrigo: itens (c), (d) e (e). Samy Rocha Guilherme Dos Santos: itens (f) e (g), integração do parser à execução de arquivos e README. |
 | Utilização de IA, ferramenta e finalidade | Claude (Anthropic, Claude Opus 5.5): apoio nos itens (c), (d) e (e); revisão e correção da entrega em 29/11. OpenAI Codex (GPT-6): integração do parser, execução de arquivos, testes e documentação dos itens (f) e (g). Detalhes em `declaracao_IA.md`. |
-| Revisões humanas, responsáveis e evidências | Registrado na declaração: revisão do item (d) (bloqueio de `bool` em `LiteralInt`, escape `\n` no DOT, `For` sem *desugaring*, validada com 14 testes). A revisão individual do código e o aceite das alterações feitas com IA ainda precisam ser registrados pelos integrantes: PREENCHER quem revisou cada item, o que conferiu e qual teste ou execução comprova. |
+| Revisões humanas, responsáveis e evidências | Registrado na declaração: revisão do item (d) (bloqueio de `bool` em `LiteralInt`, escape `\n` no DOT, `For` sem *desugaring*, validada com 14 testes). Kauã Rodrigo revisou a AST e o interpretador (itens d e e), inclusive o bloqueio de `bool` em `LiteralInt`, o `For` com quatro campos e a validação de `max_iteracoes`; Samy Rocha Guilherme Dos Santos revisou a integração do parser e a execução de arquivos, inclusive o menos unário como `0 - e`. Kauã também revisou o parser do item (c) e as correções da auditoria de 29/11. Em todos os casos a revisão consistiu em ler o código e executar a suíte (157 aprovados ao final), e as alterações foram aceitas. |
 
 ## Considerações finais
 
