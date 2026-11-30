@@ -14,7 +14,7 @@ O ZIP identifica a revisão 89975420de6d07b13ecd638c1c1412125ff330af do reposit�
 | requirements.txt | Corrige pyteste para pytest, já importado na suíte. |
 | tests/invalidos/test_lexer_invalido.py | Fortalece três casos existentes com mensagens completas. |
 | tests/invalidos/test_interpreter_invalido.py | Adiciona cinco programas desde a fonte com mensagens exatas e aplica uma guarda de teste aos laços infinitos preexistentes. |
-| tests/invalidos/test_parser_invalido.py (novo) | Dez combinações de token esperado, encontrado e posição. Inclui as três cláusulas obrigatórias do for. |
+| tests/invalidos/test_parser_invalido.py (novo) | Dez combinações de token esperado, encontrado e posição (na revisão 6ed960a; no item (c), commit 4d58cef, o arquivo passou a 33 testes, 26 deles casos parametrizados de laços e expressões mal formados). Inclui as três cláusulas obrigatórias do for. |
 | tests/invalidos/test_laco_infinito.py (novo) | Testa exceção, saída parcial, estado, limite zero e configuração. Uma subclasse de teste limita avaliações e delega a execução ao interpretador real. |
 | tests/validos/test_parser_valido.py (novo) | Verifica forma da árvore, agrupamento, menos unário, blocos, booleanos e exemplo do vídeo. |
 | tests/validos/test_lacos.py (novo) | Exercita 0, 1 e 4 voltas desde a fonte com limite exato. A atualização lê uma variável criada pelo corpo. |
@@ -23,6 +23,8 @@ O ZIP identifica a revisão 89975420de6d07b13ecd638c1c1412125ff330af do reposit�
 | docs/diario_de_bordo.md e este documento (novos) | Evidências e instruções de reprodução. |
 
 ## Execuções verificadas
+
+As contagens abaixo referem-se à revisão 6ed960a. Após o item (c) (commit 4d58cef) a suíte passou a 155 testes e, após as correções de 29/11/2026 registradas no fim deste documento, a 157.
 
 | Cenário | Aprovados | Reprovados | Subtestes aprovados à parte |
 |---|---:|---:|---:|
@@ -55,3 +57,40 @@ subprocess.run(cmd + ["-q", *casos], timeout=30, check=True)
 ```
 
 A verificação em duas ordens oferece evidência de isolamento. Cada teste de execução cria sua máquina. Testes finitos e execuções em ordem diferente não constituem prova geral de correção. O limite é local a cada ativação de laço, não um orçamento global de tempo ou memória. O parser usa a pilha do Python para construções aninhadas. O intérprete dá linha, sem coluna, nos erros semânticos. O parser para no primeiro erro. A documentação de A a E preexistente e as exigências de vídeo, postagem e revisão individual devem ser conferidas pelo trio antes da submissão.
+
+## Correções após a auditoria (29/11/2026)
+
+Uma auditoria do repositório na revisão 630c5fc (feita com Claude, Anthropic, Claude Opus 5.5; ver `declaracao_IA.md`) identificou 25 problemas (E01 a E25). As correções abaixo foram feitas na mesma data. Trechos sem problema foram preservados; nas seções do relatório que já existiam, o texto foi transcrito para Markdown sem alteração, exceto nos pontos listados.
+
+| ID | Problema | Ação |
+|---|---|---|
+| E01 | Relatório sem as seções dos itens (d) e (e) | Redigidas `docs/relatorio/03_ast.md` (definição dos nós, diagrama da AST com laço, árvore concreta × abstrata, Proposição 5) e `docs/relatorio/04_interpretador.md` (tabela de símbolos, semântica operacional de cada comando, Teorema 6). **Revisão humana pendente.** |
+| E02 | Vídeo ausente | **Não corrigível aqui.** O README tem agora um campo "Vídeo: PENDENTE" para o link. |
+| E03 | Diário em branco | **Não corrigível aqui** (exige fatos do grupo). Corrigido apenas o nome do link no README ("Diário de bordo semanal"). |
+| E04 | Ferramenta do item (d) não informada | **Não corrigível aqui.** Pendência repetida no README. |
+| E05 | Análise crítica em voz de IA e sem revisão humana | Removida a dêixis "nesta sessão" (agora "na sessão de 29/11/2026"). Os casos concretos, o revisor e o motivo de cada reescrita **só o grupo pode fornecer**. |
+| E06 | Histórico Git concentrado em ~47 h | **Não corrigível** (e não deve ser reescrito). |
+| E07 | Mensagem do commit 1e177f4 indica uso de IA não declarado | Acrescentada em `declaracao_IA.md` uma seção "Itens (a) e (b) — A CONFIRMAR PELO GRUPO". Histórico não reescrito. |
+| E08 | README sem declaração de IA | Seção de IA acrescentada ao README, com link para `declaracao_IA.md`. |
+| E09 | Diário sem o uso de IA do item (c) e com contagem antiga | Duas linhas acrescentadas à tabela de evidências; a contagem 111 foi marcada como da revisão 6ed960a. |
+| E10 | `RecursionError` com somas de ~500 parcelas | `Interpretador.interpretar` converte o estouro em `ErroSemantico`; dois testes novos (API e terminal); limitação (iv) em `analise_sintatica.md` e "Limites da adequação" na seção (e). |
+| E11 | Falta seção explícita de fundamentação teórica | Subseção "Fundamentação teórica" no item (g), conceito a conceito, indicando aplicação ou descarte. O item (g) continua com menos de 3 páginas. |
+| E12 | Contagens desatualizadas (77 → 111, 45, "dez combinações") | Cada número foi mantido e datado pela revisão; a contagem atual (157) foi acrescentada. |
+| E13 | `relatorio.pdf` da raiz era só a seção léxica antiga | Agora é cópia do relatório completo, refeita automaticamente por `scripts/gerar_relatorio.py`. |
+| E14 | Teorema 3 dizia "maior prefixo aceito" | Reescrito: maior prefixo com δ definida, erro sem retrocesso, com o exemplo `a /* b`. |
+| E15 | Nomes divergentes e "Guiherme" | README e diário usam "Samy Rocha Guilherme Dos Santos, Ramiro Goes Lisboa e Kauã Rodrigo"; vírgula antes de "e" removida. **Grafia a confirmar pela integrante.** |
+| E16 | Proposição 1 sem condição de profundidade | Condição acrescentada, com remissão à limitação (ii). |
+| E17 | "Exigência" de usar só a biblioteca padrão | Reescrito como decisão do grupo ligada à regra 10. |
+| E18 | "de 13 para ~30 estados" | "de 26 para cerca de 53 estados (27 prefixos)". |
+| E19 | Figura do AFD fundia 8 estados | Figura regenerada a partir de `TRANSICOES` (`scripts/gerar_afd.py`, `docs/diagrams/afd_lexer.*`), com os 26 estados; `afd_lexer.png` da raiz removido. |
+| E20 | "ver §4" em `gramatica.md` | "ver §3". |
+| E21 | Resquícios "entregue à parte" e H1 no meio de `gramatica.md` | Observação reescrita; seção renomeada para "## 5. Lexer". |
+| E22 | `\n` dentro de `esp/tab` | `\n` descrito como classe separada. |
+| E23 | Σ’ indefinido | Substituído por U (todos os caracteres), definido abaixo da tabela. |
+| E24 | Modelo "GPT-6" impreciso | **Não corrigível aqui** (só o grupo sabe o nome exato exibido na ferramenta). |
+| E25 | Relatório com três estilos, sem capa, sumário e referências | Relatório único gerado de Markdown por `python scripts/gerar_relatorio.py`: capa e sumário; o relatório de 2 a 3 páginas do item (g) nas páginas 1–3; depois os apêndices técnicos exigidos pelos itens (b) a (f); por fim, as referências (com edição e editora, M6). |
+
+Correções adicionais encontradas durante a revisão: (1) a limitação de aninhamento do parser é de 54 parênteses (cerca de 250 blocos), não "cerca de 100", em Python 3.10 a 3.13; texto e comentário de `src/parser.py` corrigidos; (2) `gramatica.md` §3 passa a especificar que `/` trunca em direção a zero (M1); (3) na seção léxica, "S0 →ID→ ID" foi corrigido para "S0 —letra→ ID".
+
+Execuções após as correções (ambientes virtuais limpos, pytest 9.2.0): Python 3.10.20, 3.11.18, 3.12.3 e 3.13.18 → **157 passed, 13 subtests passed** em todos. A ordem embaralhada (semente 29, procedimento acima) também passa. Os dois exemplos continuam produzindo a saída descrita no README.
+
