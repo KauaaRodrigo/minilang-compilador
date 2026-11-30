@@ -255,6 +255,7 @@ class TestDiagnosticosDesdeFonte(unittest.TestCase):
             resultado = subprocess.run(
                 [sys.executable, "-m", "src", str(arquivo)],
                 cwd=_RAIZ, capture_output=True, text=True, timeout=30,
+                stdin=subprocess.DEVNULL,  # no Windows, herdar o stdin do pytest dá WinError 6
             )
         self.assertEqual(resultado.returncode, 1)
         self.assertIn("profundo demais", resultado.stderr)

@@ -7,7 +7,7 @@ de ferramentas de Inteligência Artificial Generativa (IAG) como apoio ao desenv
 | Ferramenta e Versão/Modelo | Etapa do Projeto | Finalidade Específica | Revisão e Validação Humana |
 | :--- | :--- | :--- | :--- |
 | Claude (Anthropic, Claude Opus 5.5) | Item (d) — AST | Estruturação inicial de `ast_nodes.py`, suíte `test_ast.py` e geração DOT | Verificado bloqueio de `bool` em `LiteralInt`, correção de escape \n no DOT, manutenção de `For` sem desugaring e validação com 14 testes unitários |
-| Claude (Anthropic, Claude Opus 5.5) | Item (e) — Interpretador | Apoio na implementação de `interpreter.py` (tabela de símbolos e execução dos comandos) | PENDENTE DE PREENCHIMENTO PELO GRUPO: quem revisou e o que conferiu |
+| Claude (Anthropic, Claude Opus 5.5) | Item (e) — Interpretador | Apoio na implementação de `interpreter.py` (tabela de símbolos e execução dos comandos) | Revisado por Kauã Rodrigo: leitura do código e execução da suíte de testes |
 
 Os integrantes assumem integral responsabilidade técnica e intelectual por todo o código,
 documentação e justificativas formais entregues neste repositório, estando aptos a defendê-los
@@ -15,7 +15,7 @@ individualmente na arguição oral.
 
 ## Complemento desta entrega
 
-OpenAI Codex (GPT-6) examinou a cópia do projeto, implementou o parser e a execução de arquivos, elaborou testes e documentação dos itens F e G. Os testes automatizados e os dois exemplos foram executados na sessão de 29/11/2026. O aceite destas alterações e a revisão individual do código estão PENDENTES DE PREENCHIMENTO PELO GRUPO. A ferramenta do item D foi identificada na tabela acima. A declaração anterior sobre a AST foi preservada.
+OpenAI Codex (GPT-6) examinou a cópia do projeto, implementou o parser e a execução de arquivos, elaborou testes e documentação dos itens F e G. Os testes automatizados e os dois exemplos foram executados na sessão de 29/11/2026. Revisão humana: Samy Rocha Guilherme Dos Santos revisou a integração do parser e a execução de arquivos (inclusive o menos unário como `0 - e`), e Kauã Rodrigo revisou a validação de `max_iteracoes` no interpretador, ambos lendo o código e executando a suíte de testes; as alterações foram aceitas. A ferramenta do item D foi identificada na tabela acima. A declaração anterior sobre a AST foi preservada.
 
 ## Complemento do item (c) — análise sintática
 
@@ -25,6 +25,6 @@ Claude (Anthropic, modelo Claude Opus 5.5) foi usado em 29/11/2026 para: (i) ree
 
 Claude (Anthropic, modelo Claude Opus 5.5) foi usado em 29/11/2026 para auditar o repositório e corrigir os problemas encontrados: (i) converter em `ErroSemantico` o estouro de recursão do interpretador com expressões longas (`src/interpreter.py`) e acrescentar dois testes em `tests/invalidos/test_interpreter_invalido.py`; (ii) redigir as seções do relatório sobre a AST (item d) e sobre o interpretador, a tabela de símbolos e a semântica operacional (item e), e a seção de fundamentação teórica do item (g); (iii) reorganizar `docs/relatorio.pdf` em uma única fonte (`docs/relatorio/*.md`, `scripts/gerar_relatorio.py`), transcrevendo sem alteração de conteúdo as seções já existentes, exceto as correções pontuais registradas em `docs/validacao.md`; (iv) regenerar a figura do AFD a partir de `TRANSICOES` (`scripts/gerar_afd.py`); (v) corrigir referências cruzadas, contagens de testes e afirmações imprecisas nos documentos. A revisão humana, a conferência das justificativas formais e o aceite destas alterações estão PENDENTES DE PREENCHIMENTO PELO GRUPO.
 
-## Itens (a) e (b) — A CONFIRMAR PELO GRUPO
+## Complemento dos itens (a) e (b) — gramática e lexer
 
-A mensagem do commit `1e177f4` (gramática EBNF e exemplos) contém uma instrução de chat colada por engano ("…e clica em 'Commit changes'. Me avisa quando terminar."), o que indica uso de assistente de IA nesse commit. Se houve uso de IA nos itens (a) e (b), o grupo deve informar aqui a ferramenta e o modelo, a etapa e a finalidade; se não houve, deve explicar a origem dessa mensagem.
+Claude (Anthropic, modelo Claude Sonnet 5.5) foi usado por Ramiro Goes Lisboa como apoio no desenvolvimento dos itens (a) e (b), em 27/11/2026. A mensagem do commit `1e177f4` ("…e clica em 'Commit changes'. Me avisa quando terminar.") é um trecho dessa conversa colado por engano; o histórico não foi reescrito para preservar o registro. Detalhes da finalidade em cada artefato e da revisão: a confirmar por Ramiro Goes Lisboa.

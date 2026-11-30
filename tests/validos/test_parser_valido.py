@@ -21,14 +21,18 @@ from src.parser import (analisar, arvore_sintatica, compactar_cadeias,
     ("1 < 2 == true", "==", "<", "esquerda"),
 ])
 def test_agrupamento(fonte, raiz, filho, lado):
-    expr = parse(f"print({fonte});").comandos[0].expressao
+    comando = parse(f"print({fonte});").comandos[0]
+    assert isinstance(comando, Print)
+    expr = comando.expressao
     assert isinstance(expr, OperacaoBinaria)
     assert expr.operador == raiz
     assert getattr(expr, lado).operador == filho
 
 
 def test_unario_recursivo():
-    expr = parse("print(--3);").comandos[0].expressao
+    comando = parse("print(--3);").comandos[0]
+    assert isinstance(comando, Print)
+    expr = comando.expressao
     zero = LiteralInt(0)
     assert expr == OperacaoBinaria(zero, "-", OperacaoBinaria(zero, "-", LiteralInt(3)))
 

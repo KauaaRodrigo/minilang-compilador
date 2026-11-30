@@ -5,7 +5,6 @@ from typing import Optional, Union
 from src.ast_nodes import (
     Atribuicao,
     Bloco,
-    Comando,
     Expressao,
     For,
     If,
