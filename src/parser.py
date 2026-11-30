@@ -81,7 +81,7 @@ class NoSintatico:
 
     def folhas(self) -> list[str]:
         """Fronteira da árvore: os lexemas lidos da esquerda para a direita."""
-        if self.eh_terminal:
+        if self.token is not None:
             return [self.token.lexema]
         return [lex for filho in self.filhos for lex in filho.folhas()]
 
@@ -110,7 +110,7 @@ def producao(nome: str):
             finally:
                 self._pilha.pop()
 
-        envolvido.nao_terminal = nome
+        setattr(envolvido, "nao_terminal", nome)  # consultado por analisar()
         return envolvido
 
     return decorador
@@ -348,7 +348,7 @@ def analisar(fonte: str, simbolo: str = "programa", rastrear: bool = False):
     """
     parser = Parser(tokenize(fonte), rastrear=rastrear)
     metodo = getattr(parser, simbolo, None)
-    if getattr(metodo, "nao_terminal", None) != simbolo:
+    if metodo is None or getattr(metodo, "nao_terminal", None) != simbolo:
         raise ValueError(f"{simbolo!r} não é um não terminal da MiniLang.")
     try:
         resultado = metodo()
@@ -369,7 +369,10 @@ def parse(fonte: str) -> ast.Programa:
 
 def arvore_sintatica(fonte: str, simbolo: str = "programa") -> NoSintatico:
     """Fonte MiniLang -> árvore sintática concreta."""
-    return analisar(fonte, simbolo, rastrear=True)[1]
+    arvore = analisar(fonte, simbolo, rastrear=True)[1]
+    if arvore is None:  # não ocorre: com rastreamento, a produção sempre abre um nó
+        raise RuntimeError("árvore sintática não foi construída")
+    return arvore
 
 
 def compactar_cadeias(no: NoSintatico) -> NoSintatico:
@@ -390,7 +393,7 @@ def compactar_cadeias(no: NoSintatico) -> NoSintatico:
 def formatar_arvore(no: NoSintatico, prefixo: str = "", ultimo: bool = True,
                     raiz: bool = True) -> str:
     """Árvore concreta em texto indentado (formato usado no relatório)."""
-    if no.eh_terminal:
+    if no.token is not None:
         if no.rotulo in ("ID", "INT"):
             texto = f"{no.rotulo} {no.token.lexema!r}"
         else:
@@ -436,12 +439,12 @@ def arvore_para_dot(no: NoSintatico, titulo: str = "") -> str:
         nonlocal contador
         ident = f"n{contador}"
         contador += 1
-        if atual.eh_terminal:
+        if atual.token is not None:
             rotulo = atual.token.lexema
             linhas.append(f'    {ident} [label="{esc(rotulo)}", shape=ellipse, '
                           f'style=filled, fillcolor="#F3F4F6", fontname="Courier-Bold"];')
         else:
-            cor = CORES_PAPEL.get(atual.papel, "#FFFFFF")
+            cor = CORES_PAPEL.get(atual.papel or "", "#FFFFFF")
             rotulo = esc(atual.rotulo) + (f"\\n[{esc(atual.papel)}]" if atual.papel else "")
             linhas.append(f'    {ident} [label="{rotulo}", shape=box, '
                           f'style="rounded,filled", fillcolor="{cor}"];')
