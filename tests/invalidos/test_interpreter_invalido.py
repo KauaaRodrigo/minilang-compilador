@@ -1,4 +1,4 @@
-# Esperado: ErroSemantico nas violações de tipos, nomes, divisão e laços.
+# Esperado: ErroSemantico nas violações de tipos, nomes, divisão e laços, e em expressões profundas demais (sem traceback).
 from __future__ import annotations
 
 import sys
@@ -233,6 +233,32 @@ class TestDiagnosticosDesdeFonte(unittest.TestCase):
                 with self.assertRaises(ErroSemantico) as erro:
                     Interpretador().interpretar(parse(fonte))
                 self.assertEqual(str(erro.exception), "Erro semântico (linha 1): " + mensagem)
+
+    def test_expressao_longa_vira_erro_semantico_e_nao_traceback(self):
+        # O parser aceita a soma (é iterativo), mas a AST tem 2000 níveis à
+        # esquerda e avaliar() é recursivo: antes desta correção, o
+        # RecursionError escapava como traceback do Python.
+        from src.parser import parse
+
+        programa = parse("x = " + " + ".join(["1"] * 2000) + ";")
+        with self.assertRaises(ErroSemantico) as erro:
+            Interpretador().interpretar(programa)
+        self.assertIn("profundo demais", erro.exception.mensagem)
+
+    def test_expressao_longa_no_terminal_retorna_codigo_1(self):
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "longa.ml"
+            arquivo.write_text("x = " + " + ".join(["1"] * 2000) + ";", encoding="utf-8")
+            resultado = subprocess.run(
+                [sys.executable, "-m", "src", str(arquivo)],
+                cwd=_RAIZ, capture_output=True, text=True, timeout=30,
+            )
+        self.assertEqual(resultado.returncode, 1)
+        self.assertIn("profundo demais", resultado.stderr)
+        self.assertNotIn("Traceback", resultado.stderr)
 
 
 if __name__ == "__main__":

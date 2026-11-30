@@ -1,7 +1,7 @@
 # MiniLang — Definição formal da linguagem
 
-> Documento `docs/gramatica.md` (item **a** do projeto).
-> A seção **Lexer** (tabela de tokens e tabela de transições) é entregue à parte, no item **b**.
+> Documento `docs/gramatica.md` (itens **a** e **b** do projeto).
+> A seção **5. Lexer** (tabela de tokens e tabela de transições) corresponde ao item **b**.
 
 ## 1. Alfabeto e tokens
 
@@ -34,7 +34,7 @@ Qualquer outro caractere (por exemplo `@`, `#`, `$`, `&`, `%`) **não pertence a
 Observações de projeto:
 * Os literais booleanos `true` e `false` são palavras reservadas, portanto não podem ser nomes de variáveis.
 * `=` (atribuição) e `==` (igualdade) são tokens distintos; vale a regra da **maior correspondência** (maximal munch): `==` é lido como um único token.
-* A tabela completa (tipo, padrão, exemplo) e o autômato do lexer estão na seção **Lexer**.
+* A tabela completa (tipo, padrão, exemplo) e o autômato do lexer estão na seção **5. Lexer**.
 
 ## 2. Gramática (EBNF)
 
@@ -70,7 +70,7 @@ primario      = INT | "true" | "false" | ID | "(" expressao ")" ;
 ```
 
 Decisões de projeto sobre os laços (conforme a especificação):
-* `laco_while`: a condição é uma `expressao` (que deve ser booleana — restrição **semântica**, ver §4).
+* `laco_while`: a condição é uma `expressao` (que deve ser booleana — restrição **semântica**, ver §3).
 * `laco_for`: as **três cláusulas são obrigatórias**; a inicialização e a atualização são `atribuicao` (sem o `;` final, pois `;` aqui é separador) e a condição é `expressao`. Não há produção para cláusula vazia, então `for (;;)` é sintaticamente inválido.
 * O corpo de `while`, `for` e `if/else` é sempre um `bloco` (chaves obrigatórias). Isso elimina a ambiguidade do *else* pendente.
 * Atribuição é **comando**, não expressão; logo `a = b = 1;` e `x = (y = 2);` são sintaticamente inválidos.
@@ -127,6 +127,8 @@ A gramática é livre de contexto e não consegue exprimir as regras abaixo. Ela
 | **S5** | Divisão por zero é proibida. |
 
 Os tipos da linguagem são `int` e `bool`; o tipo de uma variável é o do último valor atribuído (tipagem dinâmica).
+
+O operador `/` é **divisão inteira com truncamento em direção a zero**: `7 / 2` = `3` e `-7 / 2` = `-3` (e não `-4`, como daria o `//` do Python).
 
 ## 4. Programas de exemplo
 
@@ -191,9 +193,7 @@ for (i = 0; j < 3; i = i + 1) { print(i); }
 | 4 | Semântico | não | S4 (condição não booleana) |
 | 5 | Semântico (laço) | não | S1 (variável não definida) |
 
-# Seção "Lexer" (item b) — para ser anexada ao `docs/gramatica.md`
-
-## Lexer
+## 5. Lexer
 
 Implementação: `src/lexer.py` — um **AFD explícito dirigido por tabela** com a regra da **maior correspondência** (maximal munch).
 
@@ -226,7 +226,7 @@ Erros léxicos reconhecidos:
 
 ### Classes de caracteres
 
-O alfabeto é particionado em classes que se comportam igualmente em todos os estados: `letra` = `[A-Za-z_]`, `dígito` = `[0-9]`, `esp/tab` = espaço, `\t`, `\r`, `\n` (quebra de linha, separada porque encerra o comentário de linha), cada símbolo `+ - * / < > = ! ; ( ) { }` (classe unitária) e `outro` (qualquer caractere fora de Σ).
+O alfabeto é particionado em classes que se comportam igualmente em todos os estados: `letra` = `[A-Za-z_]`, `dígito` = `[0-9]`, `esp/tab` = espaço, `\t`, `\r`; `\n` forma uma classe separada porque encerra o comentário de linha; cada símbolo `+ - * / < > = ! ; ( ) { }` (classe unitária) e `outro` (qualquer caractere fora de Σ).
 
 ### Estados
 
