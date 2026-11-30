@@ -70,7 +70,7 @@ Uma auditoria do repositório na revisão 630c5fc (feita com Claude, Anthropic, 
 | E04 | Ferramenta do item (d) não informada | Preenchida pelo grupo: Claude (Anthropic, Claude Opus 5.5), também usado no item (e), agora declarado. |
 | E05 | Análise crítica em voz de IA e sem revisão humana | Removida a dêixis "nesta sessão" (agora "na sessão de 29/11/2026"). Os casos concretos, o revisor e o motivo de cada reescrita **só o grupo pode fornecer**. |
 | E06 | Histórico Git concentrado em ~47 h | **Não corrigível** (e não deve ser reescrito). |
-| E07 | Mensagem do commit 1e177f4 indica uso de IA não declarado | Acrescentada em `declaracao_IA.md` uma seção "Itens (a) e (b) — A CONFIRMAR PELO GRUPO". Histórico não reescrito. |
+| E07 | Mensagem do commit 1e177f4 indica uso de IA não declarado | Grupo confirmou: Claude Sonnet 5.5 nos itens (a) e (b); declarado em `declaracao_IA.md`, README e diário. Histórico não reescrito. |
 | E08 | README sem declaração de IA | Seção de IA acrescentada ao README, com link para `declaracao_IA.md`. |
 | E09 | Diário sem o uso de IA do item (c) e com contagem antiga | Duas linhas acrescentadas à tabela de evidências; a contagem 111 foi marcada como da revisão 6ed960a. |
 | E10 | `RecursionError` com somas de ~500 parcelas | `Interpretador.interpretar` converte o estouro em `ErroSemantico`; dois testes novos (API e terminal); limitação (iv) em `analise_sintatica.md` e "Limites da adequação" na seção (e). |
@@ -107,3 +107,5 @@ Verificações: suíte completa; análise estática com pyright (modo `standard`
 | `afd_lexer.png` antigo, com os 8 estados fundidos (E19), voltou à raiz no merge da branch `Letra-C`. | raiz | Removido de novo; a figura correta está em `docs/diagrams/afd_lexer.png`. |
 
 Resultado: pyright 0 erros, pyflakes 0 avisos, 157 testes aprovados em Python 3.10 a 3.13 (Linux) e 3.14 (Windows).
+
+Revisões humanas registradas pelo grupo após esta auditoria: Kauã Rodrigo (AST e interpretador; casos 1, 2 e 4 do relatório) e Samy Rocha Guilherme Dos Santos (integração do parser; caso 3), por leitura do código e execução da suíte. Os quatro casos do relatório, a declaração e a Semana 4 do diário foram atualizados com essas informações.

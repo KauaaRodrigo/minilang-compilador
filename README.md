@@ -41,5 +41,6 @@ assert maquina.interpretar(parse("for(i=0;i<3;i=i+1){print(i);}")) == ["0", "1",
 
 **Uso de IA generativa** (detalhes, etapas e revisão humana em [`declaracao_IA.md`](declaracao_IA.md)):
 
+- Itens (a) e (b), gramática e lexer: Claude (Anthropic, Claude Sonnet 5.5).
 - Itens (c), (d) e (e), parser, AST e interpretador, e revisão/correção da entrega em 29/11/2026: Claude (Anthropic, Claude Opus 5.5).
 - Integração do parser, execução de arquivos e itens (f) e (g): OpenAI Codex (GPT-6).
