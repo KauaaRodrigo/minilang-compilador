@@ -118,7 +118,19 @@ class Interpretador:
                 linha=programa.linha if isinstance(programa, NoAST) else 0,
             )
         self.reiniciar()
-        self.executar(programa)
+        try:
+            self.executar(programa)
+        except RecursionError:
+            # executar/avaliar são recursivos: uma soma com centenas de parcelas
+            # gera uma AST com centenas de níveis à esquerda (o parser é
+            # iterativo e a aceita). Sem esta conversão, o limite de recursão do
+            # Python derrubaria o programa com um traceback em vez de um
+            # diagnóstico da linguagem.
+            raise ErroSemantico(
+                "Expressão ou bloco aninhado profundo demais para o interpretador "
+                "(limite de recursão excedido).",
+                linha=0,
+            ) from None
         return list(self.saida)
 
     def executar(self, no: NoAST) -> None:

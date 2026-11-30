@@ -353,9 +353,9 @@ def analisar(fonte: str, simbolo: str = "programa", rastrear: bool = False):
     try:
         resultado = metodo()
     except RecursionError:
-        # Cada nível de parênteses/blocos gasta ~20 quadros da pilha do Python.
-        # Sem isto, ~100 parênteses aninhados derrubariam o compilador com um
-        # traceback em vez de um diagnóstico da linguagem.
+        # Cada nível de parênteses gasta ~18 quadros da pilha do Python (cada
+        # bloco, ~4). Sem isto, ~54 parênteses aninhados derrubariam o compilador
+        # com um traceback em vez de um diagnóstico da linguagem.
         raise ErroSintatico("aninhamento menor (limite de profundidade excedido)",
                             parser.atual) from None
     parser.consumir("EOF")
